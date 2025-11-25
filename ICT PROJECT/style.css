@@ -1,0 +1,204 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Sticky Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #ddd;
+}
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+.navbar ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+.navbar ul li a:hover {
+    color: #ff6600;
+}
+
+/* Hero Section */
+.hero {
+    width: 100%;
+    height: 60vh; /* scales with viewport height */
+    background: url('images/hero-banner.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #000; /* black text */
+}
+.hero h1, .hero p {
+	color: #fff;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.4); /* subtle drop shadow */
+}
+.hero h1 {
+    font-size: 4vw; /* scales with screen width */
+    margin: 0;
+}
+.hero p {
+    font-size: 2vw;
+    margin-top: 0.5rem;
+}
+.hero .btn {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    background-color: #ff6600;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+}
+.hero .btn:hover {
+    background-color: #e65c00;
+}
+
+/* Menu Section */
+.menu-section {
+    padding: 5vw;
+}
+.menu-section h2 {
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: #333;
+}
+.menu-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+}
+.menu-item img {
+    width: 225px; /* fixed size */
+    height: auto;
+    border-radius: 5px;
+    margin-right: 15px;
+}
+.item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.item-info h3 {
+    font-size: 1.3rem; /* fixed size based on root font */
+}
+.subtext {
+    font-size: 0.85rem;
+    color: #777;
+}
+.price {
+    font-weight: bold;
+    font-size: 1.0rem;
+
+}
+.add-btn {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: #ff6600;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.add-btn:hover {
+    background-color: #e65c00;
+}
+
+/* Cart & Checkout Section */
+.cart-section, .checkout-section {
+    padding: 5vw;
+}
+.cart-section img, .checkout-section img {
+    width: 120px; /* fixed thumbnail size */
+    height: auto;
+    margin-right: 15px;
+}
+.cart-section h3, .checkout-section h3 {
+    font-size: 1.2rem;
+}
+.cart-section .price, .checkout-section .price {
+    font-size: 1rem;
+}
+.remove-btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+/* Checkout Form */
+.checkout-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 400px; /* fixed width */
+}
+.checkout-section form label {
+    font-size: 1rem; /* fixed font size */
+}
+.checkout-section form input {
+    font-size: 1rem; /* fixed font size */
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%; /* fill container, stays consistent */
+}
+.checkout-section form button {
+    padding: 0.7rem;
+    font-size: 1rem; /* fixed font size */
+    background-color: #ff6600;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.checkout-section form button:hover {
+    background-color: #e65c00;
+}
+
+/* Footer */
+footer {
+    font-size: 1rem;
+    text-align: center;
+    padding: 2rem 0;
+    background-color: #f2f2f2;
+    color: #555;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .menu-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .menu-item img {
+        width: 50vw;
+        margin-bottom: 0.5rem;
+    }
+    .hero h1 {
+        font-size: 6vw;
+    }
+    .hero p {
+        font-size: 3vw;
+    }
+}

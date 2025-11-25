@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fillets - Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Sticky Navbar -->
+    <header class="navbar">
+        <div class="logo">Fillets</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home/Menu</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <!-- Cart items will appear here via JS -->
+        </div>
+        <h3 id="total">Total: Rs 0</h3>
+        <a href="checkout.html" class="btn">Proceed to Checkout</a>
+    </section>
+
+	<script>
+	let cart = JSON.parse(localStorage.getItem('cart')) || [];
+	
+	const cartContainer = document.getElementById('cart-items');
+	const totalContainer = document.getElementById('total');
+	
+	function renderCart() {
+	    cartContainer.innerHTML = '';
+	    let total = 0;
+	
+	    if(cart.length === 0) {
+	        cartContainer.innerHTML = '<p>Your cart is empty.</p>';
+	    } else {
+	        cart.forEach((item, index) => {
+	            const itemDiv = document.createElement('div');
+	            itemDiv.className = 'menu-item';
+	
+	            itemDiv.innerHTML = `
+	                <img src="${item.img}" alt="${item.item}">
+	                <h3>${item.item}</h3> - <span class="price">${item.price}</span>
+	                <button onclick="removeItem(${index})" class="remove-btn">Remove</button>
+	            `;
+	
+	            cartContainer.appendChild(itemDiv);
+	
+	            // Convert price to number
+	            total += Number(item.price.replace(/\D/g, ''));
+	        });
+	    }
+	
+	    totalContainer.innerText = 'Total: Rs ' + total;
+	}
+	
+	function removeItem(index) {
+	    cart.splice(index, 1);
+	    localStorage.setItem('cart', JSON.stringify(cart));
+	    renderCart();
+	}
+	
+	renderCart();
+	</script>
+
+</body>
+</html>

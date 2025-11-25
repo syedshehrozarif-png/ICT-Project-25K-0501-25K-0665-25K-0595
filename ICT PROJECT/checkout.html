@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fillets - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Sticky Navbar -->
+    <header class="navbar">
+        <div class="logo">Fillets</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home/Menu</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <h2>Checkout</h2>
+        <div id="checkout-items">
+            <!-- Cart summary will appear here -->
+        </div>
+        <h3 id="total">Total: Rs 0</h3>
+
+        <form id="checkout-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="phone">Phone:</label>
+            <input type="text" id="phone" required>
+
+            <label for="email">Email (optional):</label>
+            <input type="email" id="email">
+
+            <button type="submit" class="btn">Place Order</button>
+        </form>
+        <p id="thankyou" style="display:none; color:green; margin-top:10px;">Thank you! Your order has been placed.</p>
+    </section>
+
+	<script>
+	let cart = JSON.parse(localStorage.getItem('cart')) || [];
+	
+	const checkoutContainer = document.getElementById('checkout-items');
+	const totalContainer = document.getElementById('total');
+	
+	function renderCheckout() {
+	    checkoutContainer.innerHTML = '';
+	    let total = 0;
+	
+	    if(cart.length === 0) {
+	        checkoutContainer.innerHTML = '<p>Your cart is empty.</p>';
+	    } else {
+	        cart.forEach(item => {
+	            const div = document.createElement('div');
+	            div.className = 'menu-item';
+	            div.innerHTML = `
+	                <img src="${item.img}" alt="${item.item}">
+	                <h3>${item.item}</h3> - <span class="price">${item.price}</span>
+	            `;
+	            checkoutContainer.appendChild(div);
+	
+	            // Convert price to number
+	            total += Number(item.price.replace(/\D/g, ''));
+	        });
+	    }
+	
+	    totalContainer.innerText = 'Total: Rs ' + total;
+	}
+	
+	// Initial render
+	renderCheckout();
+	
+	// Handle form submit
+	const form = document.getElementById('checkout-form');
+	const thankYou = document.getElementById('thankyou');
+	
+	form.addEventListener('submit', function(e) {
+	    e.preventDefault();
+	    localStorage.removeItem('cart'); // clear cart
+	    cart = [];
+	    renderCheckout();
+	    form.reset();
+	    thankYou.style.display = 'block';
+	});
+	</script>
+</body>
+</html>
